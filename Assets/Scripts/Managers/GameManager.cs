@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -8,26 +9,21 @@ public class GameManager : MonoBehaviour
     private PopulationData populationData;
     private ConsumptionData consumptionData;
 
+    public Action OnDayAdvanced;
+
     [SerializeField] private float timer = 1f;
     private float originalTimer;
 
     private void Awake()
     {
         instance = this;
-    }
-
-    private void Start()
-    {
+        
         originalTimer = timer;
 
         populationData = JsonLoader.LoadPopulationData();
         consumptionData = JsonLoader.LoadConsumptionData();
 
         colonySimulation = new ColonySimulation(populationData , consumptionData);
-
-        Debug.Log("Current day: " + colonySimulation.CurrentDay);
-        Debug.Log("Current food: " + colonySimulation.CurrentFood);
-        Debug.Log("Current water: " + colonySimulation.CurrentWater);
 
     }
 
@@ -37,6 +33,7 @@ public class GameManager : MonoBehaviour
         if(timer <= 0)
         {
             colonySimulation.AdvanceDay();
+            OnDayAdvanced?.Invoke();
             timer = originalTimer;
         }
     }

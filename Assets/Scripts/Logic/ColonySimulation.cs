@@ -40,7 +40,7 @@ public class ColonySimulation
 
     public int GetWaterDaysRemaining()
     {
-        return FindDaysRemaining(currentFood , villagerCount * waterPerVillagerPerDay);
+        return FindDaysRemaining(currentWater , villagerCount * waterPerVillagerPerDay);
     }
 
     private int FindDaysRemaining(int currentResource , int dailyConsumption)
@@ -54,7 +54,7 @@ public class ColonySimulation
 
     public bool IsStarving()
     {
-        return currentFood < 0 || currentWater < 0;
+        return currentFood <= 0 || currentWater <= 0;
     }
 
     public int CurrentDay => currentDay;
